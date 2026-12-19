@@ -40,8 +40,11 @@ a img:hover { transform: scale(1.1); transition: transform 0.3s ease-in-out; }
 """, unsafe_allow_html=True)
 
 # ------------------ Load Data ------------------
-PRODUCTS_PATH = r"C:\Users\ASUS\Desktop\Trendy recommandor\data\products.csv"
-REVIEWS_PATH = r"C:\Users\ASUS\Desktop\Trendy recommandor\data\reviews.csv"
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+PRODUCTS_PATH = PROJECT_ROOT / "data" / "products.csv"
+REVIEWS_PATH = PROJECT_ROOT / "data" / "reviews.csv"
 
 products = pd.read_csv(PRODUCTS_PATH)
 reviews = pd.read_csv(REVIEWS_PATH)
