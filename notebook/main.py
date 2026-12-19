@@ -39,10 +39,7 @@ a img:hover { transform: scale(1.1); transition: transform 0.3s ease-in-out; }
 
 </style>
 """, unsafe_allow_html=True)
-
-# ------------------ Load Data ------------------
-from pathlib import Path
-
+\r\n# ------------------ Load Data ------------------\r\n
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 PRODUCTS_PATH = PROJECT_ROOT / "data" / "products.csv"
 REVIEWS_PATH = PROJECT_ROOT / "data" / "reviews.csv"
@@ -109,8 +106,16 @@ if selected_asin:
                 st.write("No reviews available.")
             else:
                 for _, r in product_reviews.iterrows():
-                    review_title = r.get('reviewTitle','').strip() or "No title"
-                    review_text = r.get('cleaned_review_text') or r.get('reviewText') or "No text"
+                    title_value = r.get("reviewTitle", "")
+                    review_title = (
+                        "No title"
+                        if pd.isna(title_value) or not str(title_value).strip()
+                        else str(title_value).strip()
+                    )
+                    review_value = r.get("cleaned_review_text")
+                    if pd.isna(review_value) or not str(review_value).strip():
+                        review_value = r.get("reviewText")
+                    review_text = "No text" if pd.isna(review_value) else str(review_value)
                     review_rating = safe_rating(r.get('rating',0))
 
                     # Structured review: split pros/cons
