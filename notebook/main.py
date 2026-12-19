@@ -39,7 +39,8 @@ a img:hover { transform: scale(1.1); transition: transform 0.3s ease-in-out; }
 
 </style>
 """, unsafe_allow_html=True)
-\r\n# ------------------ Load Data ------------------\r\n
+
+# ------------------ Load Data ------------------\r\n
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 PRODUCTS_PATH = PROJECT_ROOT / "data" / "products.csv"
 REVIEWS_PATH = PROJECT_ROOT / "data" / "reviews.csv"
