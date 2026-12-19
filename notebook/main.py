@@ -1,6 +1,7 @@
 import streamlit as st
 import pandas as pd
 import ast
+from pathlib import Path
 
 # ------------------ Page Config ------------------
 st.set_page_config(page_title="🛍️ Trendy Recommender", layout="wide")
